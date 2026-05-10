@@ -35,4 +35,4 @@ jobs:
         RAILS_ENV: test
 
     - name: Run RuboCop linter
-        run: bin/rubocop
+      run: bin/rubocop
