@@ -66,6 +66,6 @@ class RecipesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def recipe_params
-      params.require(:recipe).permit(:title, :description, :instructions, ingredients_attributes: [:id, :name, :amount, :_destroy])
+      params.require(:recipe).permit(:title, :description, :instructions, ingredients_attributes: [ :id, :name, :amount, :_destroy ])
     end
 end
