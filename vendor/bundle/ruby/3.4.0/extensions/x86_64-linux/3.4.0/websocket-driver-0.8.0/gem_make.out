@@ -1,0 +1,18 @@
+current directory: /home/mp/recepie_book/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+/usr/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/mp/recepie_book/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260509-43137-73xg5s sitelibdir\=./.gem.20260509-43137-73xg5s clean
+
+current directory: /home/mp/recepie_book/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260509-43137-73xg5s sitelibdir\=./.gem.20260509-43137-73xg5s
+compiling websocket_mask.c
+linking shared-object websocket_mask.so
+
+current directory: /home/mp/recepie_book/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260509-43137-73xg5s sitelibdir\=./.gem.20260509-43137-73xg5s install
+/usr/bin/install -c -m 0755 websocket_mask.so ./.gem.20260509-43137-73xg5s
+
+current directory: /home/mp/recepie_book/vendor/bundle/ruby/3.4.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260509-43137-73xg5s sitelibdir\=./.gem.20260509-43137-73xg5s clean

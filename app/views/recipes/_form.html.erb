@@ -1,0 +1,54 @@
+<%= form_with(model: recipe) do |form| %>
+  <% if recipe.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(recipe.errors.count, "error") %> prohibited this recipe from being saved:</h2>
+      <ul>
+        <% recipe.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div>
+    <%= form.label :title, style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.textarea :description %>
+  </div>
+  <div data-controller="ingredients">
+    <strong>Ingredients</strong>
+    <div data-ingredients-target="container">
+      <%= form.fields_for :ingredients do |ingredient_form| %>
+        <div data-ingredient-row>
+          <%= ingredient_form.label :name, style: "display: block" %>
+          <%= ingredient_form.text_field :name %>
+          <%= ingredient_form.label :amount, style: "display: block" %>
+          <%= ingredient_form.text_field :amount %>
+          <button type="button" data-action="ingredients#removeIngredient">Remove</button>
+        </div>
+      <% end %>
+    </div>
+    <template data-ingredients-target="template">
+      <div data-ingredient-row>
+        <label style="display: block">Name</label>
+        <input type="text" name="recipe[ingredients_attributes][NEW_RECORD][name]">
+        <label style="display: block">Amount</label>
+        <input type="text" name="recipe[ingredients_attributes][NEW_RECORD][amount]">
+        <button type="button" data-action="ingredients#removeIngredient">Remove</button>
+      </div>
+    </template>
+    <button type="button" data-action="ingredients#addIngredient">Add ingredient</button>
+  </div>
+  <div data-controller="character-counter" data-character-counter-max-value="500">
+    <%= form.label :instructions, style: "display: block" %>
+    <%= form.textarea :instructions,
+        data: { character_counter_target: "input",
+                action: "input->character-counter#updateCount" } %>
+    <span data-character-counter-target="count"></span>
+  </div>
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

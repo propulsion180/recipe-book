@@ -1,0 +1,22 @@
+<div id="<%= dom_id recipe %>">
+  <div>
+    <strong>Title:</strong>
+    <%= recipe.title %>
+  </div>
+  <div>
+    <strong>Description:</strong>
+    <%= recipe.description %>
+  </div>
+  <div>
+    <strong>Instructions:</strong>
+    <%= recipe.instructions %>
+  </div>
+  <div>
+    <strong>Ingredients:</strong>
+    <ul>
+      <% recipe.ingredients.each do |ingredient| %>
+        <li><%= ingredient.name %> — <%= ingredient.amount %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>
